@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="section about-section">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Who I Am</h3>
+                <p>
+                    I am <strong>CHIGURUKOTI ANJALI</strong>, a Bachelor of Technology student specializing in
+                    <strong>Artificial Intelligence & Machine Learning</strong> at NRI Institute of Technology.
+                    I am based in Vijayawada, Andhra Pradesh.
+                </p>
+                <p>
+                    My journey in tech is driven by a curiosity to understand how intelligent systems work.
+                    I specialize in Python and Flask development, and I love building applications that solve real-world
+                    problems
+                    using Deep Learning and NLP.
+                </p>
+                <div class="personal-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Vijayawada, India</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>anjalich204@gmail.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 7702429XXX</span> <!-- Masked for demo, can put real number -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="education-timeline">
+                <h3>Education</h3>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2023 – Present</div>
+                    <div class="timeline-content">
+                        <h4>B.Tech in AI & ML</h4>
+                        <p>NRI Institute of Technology</p>
+                        <span class="grade">CGPA: 9.2</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2021 – 2023</div>
+                    <div class="timeline-content">
+                        <h4>Intermediate (MPC)</h4>
+                        <p>Narayana Junior College</p>
+                        <span class="grade">Percentage: 98%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .about-section {
+        padding-top: 150px;
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-top: 50px;
+    }
+
+    .about-text h3,
+    .education-timeline h3 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        color: var(--accent-primary);
+    }
+
+    .about-text p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        margin-bottom: 20px;
+    }
+
+    .personal-info {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--text-primary);
+    }
+
+    .info-item i {
+        color: var(--accent-primary);
+        width: 20px;
+    }
+
+    /* Timeline */
+    .education-timeline {
+        position: relative;
+        padding-left: 20px;
+        border-left: 2px solid rgba(124, 58, 237, 0.3);
+    }
+
+    .timeline-item {
+        margin-bottom: 40px;
+        position: relative;
+        padding-left: 30px;
+    }
+
+    .timeline-dot {
+        position: absolute;
+        left: -26px;
+        /* Adjust based on border + padding */
+        top: 0;
+        width: 14px;
+        height: 14px;
+        background: var(--accent-primary);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--accent-primary);
+    }
+
+    .timeline-date {
+        font-size: 0.9rem;
+        color: var(--accent-primary);
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .timeline-content h4 {
+        margin-bottom: 5px;
+        font-size: 1.2rem;
+    }
+
+    .timeline-content p {
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+    }
+
+    .grade {
+        display: inline-block;
+        padding: 4px 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        font-size: 0.85rem;
+        color: #fff;
+    }
+
+    @media (max-width: 768px) {
+        .about-content {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

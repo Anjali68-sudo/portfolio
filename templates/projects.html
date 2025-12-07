@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">My Projects</h2>
+        <div class="projects-grid">
+
+            <!-- Project 1 -->
+            <article class="project-card">
+                <div class="project-image" style="background: linear-gradient(45deg, #11998e, #38ef7d);">
+                    <!-- Placeholder visual since we don't have images -->
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Flask</span>
+                        <span>TensorFlow</span>
+                    </div>
+                    <h3>Crop Disease Detection</h3>
+                    <p>
+                        A Deep Learning-based system to identify crop diseases from leaf images using CNN models.
+                        It helps farmers by classifying plant conditions with high accuracy and suggesting remedies.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="btn-link"><i class="fab fa-github"></i> View Code</a>
+                        <a href="#" class="btn-link secondary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+                <div class="project-image" style="background: linear-gradient(45deg, #2193b0, #6dd5ed);">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span>NLP</span>
+                        <span>Google Cloud</span>
+                        <span>Flask</span>
+                    </div>
+                    <h3>AI Chatbot for Loan Assistance</h3>
+                    <p>
+                        Intelligent chatbot automating document verification and DPR generation.
+                        It interacts with users to validate documents and provides insights on agricultural loans.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="btn-link"><i class="fab fa-github"></i> View Code</a>
+                        <a href="#" class="btn-link secondary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+                <div class="project-image" style="background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <div class="project-content">
+                    <div class="project-tags">
+                        <span>Flask</span>
+                        <span>Diffusion Models</span>
+                        <span>Stability AI</span>
+                    </div>
+                    <h3>AI Image Generation App</h3>
+                    <p>
+                        A creative web application that generates images from text prompts using diffusion model APIs.
+                        Features a responsive gallery and easy download options.
+                    </p>
+                    <div class="project-links">
+                        <a href="#" class="btn-link"><i class="fab fa-github"></i> View Code</a>
+                        <a href="#" class="btn-link secondary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+        margin-top: 50px;
+    }
+
+    .project-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        border-color: rgba(124, 58, 237, 0.4);
+    }
+
+    .project-image {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .project-image i {
+        font-size: 4rem;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .project-content {
+        padding: 25px;
+    }
+
+    .project-tags {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .project-tags span {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--accent-primary);
+        border: 1px solid var(--accent-primary);
+        padding: 4px 10px;
+        border-radius: 50px;
+    }
+
+    .project-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .project-card p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+        min-height: 80px;
+        /* aligns buttons */
+    }
+
+    .project-links {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-link {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-link:hover {
+        text-decoration: underline;
+    }
+
+    .btn-link.secondary {
+        color: var(--text-secondary);
+    }
+
+    .btn-link.secondary:hover {
+        color: white;
+    }
+</style>
+{% endblock %}

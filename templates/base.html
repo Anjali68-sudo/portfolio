@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portfolio{% endblock %} | Chigurukoti Anjali</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Add FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <a href="/">ANJALI</a>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="{{ 'active' if request.path == '/' else '' }}">Home</a></li>
+            <li><a href="/about" class="{{ 'active' if request.path == '/about' else '' }}">About</a></li>
+            <li><a href="/skills" class="{{ 'active' if request.path == '/skills' else '' }}">Skills</a></li>
+            <li><a href="/projects" class="{{ 'active' if request.path == '/projects' else '' }}">Projects</a></li>
+            <li><a href="/certifications" class="{{ 'active' if request.path == '/certifications' else '' }}">Certifications</a></li>
+            <li><a href="/contact" class="{{ 'active' if request.path == '/contact' else '' }}">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; {{ 2024 }} Chigurukoti Anjali. All Rights Reserved.</p>
+            <div class="social-links" style="margin-top: 10px;">
+                <!-- Placeholder Social Links -->
+                <a href="#" style="margin: 0 10px; color: white;"><i class="fab fa-linkedin"></i></a>
+                <a href="#" style="margin: 0 10px; color: white;"><i class="fab fa-github"></i></a>
+                <a href="mailto:anjalich204@gmail.com" style="margin: 0 10px; color: white;"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Copy-paste minimal JS for mobile menu toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container contact-container">
+        <h2 class="section-title">Get In Touch</h2>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Let's Connect</h3>
+                <p>
+                    I'm currently looking for new opportunities and would love to chat about how I can contribute to
+                    your project.
+                    Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                </p>
+                <div class="info-list">
+                    <div class="item">
+                        <i class="fas fa-envelope"></i>
+                        <span>anjalich204@gmail.com</span>
+                    </div>
+                    <div class="item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 7702429XXX</span>
+                    </div>
+                    <div class="item">
+                        <i class="fab fa-linkedin"></i>
+                        <span>LinkedIn Profile</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                {% if success %}
+                <div class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h4>Message Sent!</h4>
+                    <p>Thanks {{ name }}, I'll be in touch shortly.</p>
+                </div>
+                {% else %}
+                <form action="/contact" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required
+                            placeholder="Your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .contact-container {
+        max-width: 1000px;
+    }
+
+    .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        margin-top: 50px;
+    }
+
+    .contact-info h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: var(--accent-primary);
+    }
+
+    .contact-info p {
+        color: var(--text-secondary);
+        margin-bottom: 40px;
+    }
+
+    .info-list .item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+    }
+
+    .info-list i {
+        color: var(--accent-secondary);
+        width: 25px;
+    }
+
+    /* Form */
+    .contact-form-wrapper {
+        background: var(--card-bg);
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 12px 15px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        color: white;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+
+    input:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    button {
+        width: 100%;
+    }
+
+    /* Success Message */
+    .success-message {
+        text-align: center;
+        padding: 40px 0;
+    }
+
+    .success-message i {
+        font-size: 4rem;
+        color: #10b981;
+        /* Green */
+        margin-bottom: 20px;
+    }
+
+    .success-message h4 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .contact-wrapper {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

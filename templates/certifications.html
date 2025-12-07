@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Certifications{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Certifications & Experience</h2>
+
+        <div class="certs-container">
+
+            <!-- Internship -->
+            <div class="cert-card featured">
+                <div class="cert-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="cert-content">
+                    <span class="cert-type">Internship</span>
+                    <h3>Artificial Intelligence & Machine Learning</h3>
+                    <p class="cert-issuer">Embrizon Technologies</p>
+                    <p class="cert-desc">
+                        Worked on real-world AI model development and ML applications.
+                        Gained hands-on experience in data preprocessing, model training, and evaluation.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Certification 1 -->
+            <div class="cert-card">
+                <div class="cert-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="cert-content">
+                    <span class="cert-type">Course</span>
+                    <h3>Programming in Java</h3>
+                    <p class="cert-issuer">NPTEL</p>
+                    <p class="cert-desc">
+                        Comprehensive course on Object-Oriented Programming and Java development fundamentals.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Certification 2 -->
+            <div class="cert-card">
+                <div class="cert-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="cert-content">
+                    <span class="cert-type">Course</span>
+                    <h3>TechA Cloud Computing using Microsoft Azure</h3>
+                    <p class="cert-issuer">Infosys Springboard</p>
+                    <p class="cert-desc">
+                        Learned cloud architecture, virtualization, and deployment of services on Azure.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    .certs-container {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        max-width: 800px;
+        margin: 50px auto 0;
+    }
+
+    .cert-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 30px;
+        display: flex;
+        align-items: flex-start;
+        gap: 25px;
+        transition: transform 0.3s ease;
+    }
+
+    .cert-card:hover {
+        transform: translateX(10px);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(124, 58, 237, 0.3);
+    }
+
+    .cert-card.featured {
+        border-left: 4px solid var(--accent-secondary);
+        background: linear-gradient(90deg, rgba(37, 99, 235, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    }
+
+    .cert-icon {
+        background: rgba(255, 255, 255, 0.1);
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .cert-icon i {
+        font-size: 1.5rem;
+        color: var(--accent-primary);
+    }
+
+    .cert-type {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    .cert-content h3 {
+        font-size: 1.3rem;
+        margin-bottom: 5px;
+    }
+
+    .cert-issuer {
+        color: var(--accent-secondary);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .cert-desc {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+        .cert-card {
+            flex-direction: column;
+            gap: 15px;
+        }
+    }
+</style>
+{% endblock %}
